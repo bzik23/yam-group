@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>לידים - ים גרופ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E3E61;--navy2:#2c5583;--or:#DB6237;--or-soft:#fdf0ea;--bg:#f5f3ef;--card:#fff;--ink:#1c2633;--mut:#667085;--line:#e6e1d8;--ok:#1f8a5b;--wa:#128C7E;--warn:#b54708}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,Arial,sans-serif;font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 28px;width:100%;max-width:360px;box-shadow:0 10px 30px rgba(30,62,97,.08)}
+.lbox img{max-height:56px;max-width:180px;display:block;margin:0 auto 14px}
+.lbox h1{font-size:22px;text-align:center;margin:0 0 4px;color:var(--navy)}
+.lbox p{text-align:center;color:var(--mut);margin:0 0 20px;font-size:14px}
+.lbox label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+.lbox input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fcfbf9}
+.lbox input:focus{outline:2px solid var(--navy2);outline-offset:0;border-color:transparent}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--navy2)}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+.lbox .btn{width:100%;margin-top:18px;padding:12px}
+.err{color:#b42318;font-size:14px;margin-top:10px;text-align:center;min-height:20px}
+/* app */
+header{background:var(--navy);color:#fff}
+.hin{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hin img{height:38px;background:#fff;border-radius:6px;padding:4px 8px}
+.hin h1{font-size:20px;margin:0;font-weight:800}
+.hin .sp{flex:1}
+.hin .who{font-size:14px;opacity:.85}
+.hin .btn{background:rgba(255,255,255,.12);padding:7px 12px;font-size:14px}
+.hin .btn:hover{background:rgba(255,255,255,.22)}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar input[type=date]{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
+.muted{color:var(--mut);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.kpi:hover{border-color:var(--navy2)}
+.kpi.on{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.kpi .l{font-size:13px;color:var(--mut);font-weight:600}
+.kpi .v{font-size:30px;font-weight:800;color:var(--navy);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12.5px;color:var(--mut);margin-top:2px}
+.kpi.total{background:var(--navy);border-color:var(--navy)}
+.kpi.total .l,.kpi.total .s{color:#cfdbe8}.kpi.total .v{color:#fff}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:hidden}
+.panel h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:700;background:#faf8f4}
+.matrix td.n,.matrix th.n{text-align:center;font-variant-numeric:tabular-nums}
+.matrix tr.tot td{font-weight:800;background:#faf8f4}
+.matrix td.z{color:#c9c2b6}
+.bars .row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.bars .row .nm{width:118px;flex-shrink:0}
+.bars .row .tr{flex:1;background:#f0ece5;border-radius:4px;height:12px;overflow:hidden}
+.bars .row .fl{display:block;height:100%;background:var(--navy2);border-radius:4px}
+.grid2>*{min-width:0}
+#list td{overflow-wrap:anywhere}
+.bars .row .c{width:64px;text-align:left;font-variant-numeric:tabular-nums;font-weight:700}
+.note{background:var(--or-soft);border:1px solid #f3cdb9;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.listbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.listbar input[type=search]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.t-order{background:#e8eef6;color:var(--navy)}
+.t-form{background:#fdf0ea;color:#a5401c}
+.t-phone{background:#e7f4ec;color:var(--ok)}
+.t-whatsapp{background:#e3f3f1;color:var(--wa)}
+.t-email{background:#f0ecf8;color:#5b3fa0}
+.t-discount{background:#f4f1ea;color:#6b5d45}
+.st-spam,.st-test{opacity:.55}
+.lead td{font-size:14px}
+.lead .who b{display:block}
+.lead .msg{white-space:pre-wrap;color:#344054;max-width:420px}
+.lead .sub{color:var(--mut);font-size:12.5px}
+.lead select,.lead textarea{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;font-size:13px;width:100%}
+.lead textarea{min-height:34px;resize:vertical}
+.lead .meta{font-size:11.5px;color:var(--mut);margin-top:2px}
+a.tel{color:var(--navy);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:embed}
+.more{margin:14px auto 0;display:block}
+.saved{color:var(--ok);font-size:12px}
+@media(max-width:760px){
+ .hin{padding:12px 14px}.hin h1{font-size:17px}main{padding:14px 12px 50px}
+ .kpi .v{font-size:24px}
+ #list table,#list thead,#list tbody,#list tr,#list td{display:block;width:auto!important}
+ .hin img{height:32px}.hin .who{font-size:13px}
+ .kpis{grid-template-columns:1fr 1fr}
+ #list thead{display:none}
+ #list tr.lead{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:8px 10px}
+ #list td{border:0;padding:4px 0}
+ .matrix{font-size:13px}.matrix th,.matrix td{padding:6px 4px}
+}
+</style>
+</head>
+<body>
+<section id="login">
+ <form class="lbox" id="lform" autocomplete="on">
+  <img src="https://yam-group.com/wp-content/uploads/2026/04/cropped-logo-icon-192x192.webp" alt="" onerror="this.remove()">
+  <h1>דשבורד לידים</h1>
+  <p>ים גרופ · כל הפניות במקום אחד</p>
+  <label for="lu">שם משתמש</label>
+  <input id="lu" name="username" autocomplete="username" required>
+  <label for="lp">סיסמה</label>
+  <input id="lp" name="password" type="password" inputmode="numeric" autocomplete="current-password" required>
+  <button class="btn" type="submit">כניסה</button>
+  <div class="err" id="lerr"></div>
+ </form>
+</section>
+
+<section id="app" class="hide">
+<header><div class="hin">
+ <img src="https://yam-group.com/wp-content/uploads/2026/04/cropped-logo-icon-192x192.webp" alt="ים גרופ" onerror="this.remove()">
+ <h1>לידים · ים גרופ</h1>
+ <span class="sp"></span>
+ <span class="who" id="who"></span>
+ <span class="who" id="upd"></span>
+ <button class="btn" id="refresh">רענון</button>
+ <button class="btn" id="logout">יציאה</button>
+</div></header>
+<main>
+ <div class="bar" id="ranges"></div>
+ <div class="note" id="tracknote"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="grid2">
+  <div class="panel"><h2>מאיפה הגיעו הפניות</h2><div style="overflow-x:auto"><table class="matrix" id="matrix"></table></div><div class="muted" id="matrixnote" style="margin-top:8px"></div></div>
+  <div class="panel"><h2>מכשיר</h2><div class="bars" id="devbars"></div><h2 style="margin-top:18px">חיוג לפי מספר</h2><div class="bars" id="telbars"></div></div>
+ </div>
+ <div class="panel" id="list">
+  <h2>כל הפניות</h2>
+  <div class="listbar">
+   <input type="search" id="q" placeholder="חיפוש: שם, טלפון, מייל, מוצר, הודעה...">
+   <label class="muted"><input type="checkbox" id="showhidden"> הצג ספאם ובדיקות</label>
+   <button class="btn ghost" id="csv">ייצוא CSV</button>
+  </div>
+  <div class="muted" id="hiddeninfo" style="margin-bottom:8px"></div>
+  <table><thead><tr><th style="width:110px">מתי</th><th style="width:90px">סוג</th><th>פרטים</th><th style="width:150px">מקור הגעה</th><th style="width:130px">טיפול</th><th style="width:220px">הערה</th></tr></thead><tbody id="rows"></tbody></table>
+  <button class="btn ghost more hide" id="more">הצג עוד</button>
+ </div>
+</main>
+</section>
+
+<script>
+(function(){
+var AJAX='https://yam-group.com/wp-admin/admin-ajax.php',TK='yam_leads_tok';
+var KIND={order:'הזמנה',form:'טופס צור קשר',phone:'חיוג',whatsapp:'וואטסאפ',email:'מייל',discount:'הרשמה להנחה'};
+var KORDER=['order','form','phone','whatsapp','email','discount'];
+var CH={google_paid:'גוגל ממומן',meta_paid:'מטא ממומן',other_paid:'ממומן אחר',google_organic:'גוגל אורגני',other_search:'חיפוש אחר (בינג וכו׳)',ai:'צ׳אטים של AI',social:'רשתות חברתיות',referral:'הפניה מאתר אחר',email:'דיוור',utm:'קמפיין (UTM)',direct:'ישיר',admin:'הוזן ידנית',"":'לא נמדד'};
+var CHORDER=['google_paid','meta_paid','other_paid','google_organic','other_search','ai','social','referral','email','utm','direct','admin',''];
+var STATUSES=['','חדש','לא ענה','דיברנו','נשלחה הצעת מחיר','נסגר / רכש','לא רלוונטי'];
+var DEV={mobile:'מובייל',desktop:'מחשב',tablet:'טאבלט','':'לא ידוע'};
+var S={data:null,range:'30',from:null,to:null,kind:null,q:'',hidden:false,limit:80};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function post(action,params){var f=new FormData();f.append('action',action);for(var k in params)f.append(k,params[k]);return fetch(AJAX,{method:'POST',body:f,credentials:'omit',cache:'no-store'}).then(function(r){return r.json().then(function(j){j._code=r.status;return j;});});}
+function pd(s){var m=String(s).match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):new Date(s);}
+function dkey(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function fmt(s){var d=pd(s);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+String(d.getFullYear()).slice(2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function nis(n){return '₪'+Math.round(n).toLocaleString('he-IL');}
+function telFmt(p){p=String(p||'').replace(/[^\d+]/g,'');if(p.indexOf('+972')===0)p='0'+p.slice(4);if(p.indexOf('972')===0&&p.length===12)p='0'+p.slice(3);return p.length===10?p.slice(0,3)+'-'+p.slice(3):p;}
+
+/* ---------- auth */
+function showLogin(msg){$('app').classList.add('hide');$('login').classList.remove('hide');$('lerr').textContent=msg||'';}
+$('lform').addEventListener('submit',function(e){e.preventDefault();$('lerr').textContent='';
+ post('bzk_yam_login',{u:$('lu').value,p:$('lp').value}).then(function(j){if(j.ok){localStorage.setItem(TK,j.tok);$('lp').value='';load(true);}else $('lerr').textContent=j.err||'שגיאה';}).catch(function(){$('lerr').textContent='אין חיבור לשרת';});});
+$('logout').onclick=function(){localStorage.removeItem(TK);S.data=null;showLogin();};
+$('refresh').onclick=function(){load(false);};
+
+function load(first){var t=localStorage.getItem(TK);if(!t){showLogin();return;}
+ post('bzk_yam_data',{tok:t}).then(function(j){if(!j.ok){localStorage.removeItem(TK);showLogin(j._code===401?'':'שגיאה בטעינה');return;}
+  S.data=j;$('login').classList.add('hide');$('app').classList.remove('hide');$('who').textContent='שלום '+j.name;$('upd').textContent='עודכן '+fmt(j.now).slice(9);render();
+ }).catch(function(){if(first)showLogin('אין חיבור לשרת');});}
+
+/* ---------- ranges */
+var RANGES=[['7','7 ימים'],['30','30 ימים'],['month','החודש'],['prev','חודש קודם'],['90','90 ימים'],['all','הכל'],['custom','טווח...']];
+function buildRanges(){var h='';RANGES.forEach(function(r){h+='<button class="chip'+(S.range===r[0]?' on':'')+'" data-r="'+r[0]+'">'+r[1]+'</button>';});
+ h+='<span id="cust" class="'+(S.range==='custom'?'':'hide')+'"><input type="date" id="df"> עד <input type="date" id="dt"></span><span class="muted" id="rlabel"></span>';
+ $('ranges').innerHTML=h;
+ [].forEach.call($('ranges').querySelectorAll('.chip'),function(b){b.onclick=function(){S.range=b.getAttribute('data-r');S.limit=80;render();};});
+ if(S.range==='custom'){$('df').value=S.from||'';$('dt').value=S.to||'';$('df').onchange=$('dt').onchange=function(){S.from=$('df').value;S.to=$('dt').value;render();};}}
+function bounds(){var now=pd(S.data.now),a=null,b=null;
+ if(/^\d+$/.test(S.range)){a=new Date(now);a.setDate(a.getDate()-(+S.range-1));a.setHours(0,0,0,0);}
+ else if(S.range==='month'){a=new Date(now.getFullYear(),now.getMonth(),1);}
+ else if(S.range==='prev'){a=new Date(now.getFullYear(),now.getMonth()-1,1);b=new Date(now.getFullYear(),now.getMonth(),1);}
+ else if(S.range==='custom'){if(S.from)a=new Date(S.from+'T00:00');if(S.to){b=new Date(S.to+'T00:00');b.setDate(b.getDate()+1);}}
+ return [a,b];}
+
+/* ---------- data helpers */
+function note(id){return (S.data.notes&&S.data.notes[id])||{};}
+function rel(l){var n=note(l.id);if(n.r==='real'||n.r==='spam')return n.r;return l.st;}
+function inRange(l,bd){var d=pd(l.d);return (!bd[0]||d>=bd[0])&&(!bd[1]||d<bd[1]);}
+function isCancelled(l){return l.k==='order'&&/cancel|failed|refund/.test(l.osk||'');}
+
+function render(){buildRanges();var bd=bounds(),L=S.data.leads;
+ var inR=L.filter(function(l){return inRange(l,bd);});
+ var real=inR.filter(function(l){return rel(l)==='real';});
+ // tracking note
+ var ts=S.data.track_since||S.data.track_start;
+ $('tracknote').innerHTML='📞 <b>חיוג, וואטסאפ ומייל</b> = לחיצה על המספר או הכפתור באתר. הספירה התחילה '+(ts?'ב-'+fmt(ts).slice(0,8):'היום')+', ולפני כן אין נתונים. שיחות שמגיעות בלי לחיצה באתר (כרטיס בגוגל, מספר שמור, המלצה) לא נספרות כאן. '+
+  'לחיצות חוזרות של אותו מבקר על אותו כפתור תוך 15 דקות = פנייה אחת.';
+ // KPIs
+ var c={};KORDER.forEach(function(k){c[k]=0;});real.forEach(function(l){c[l.k]++;});
+ var ordReal=real.filter(function(l){return l.k==='order'&&!isCancelled(l);}),sum=ordReal.reduce(function(a,l){return a+(l.tot||0);},0);
+ var canc=real.filter(isCancelled).length;
+ var phoneOrders=ordReal.filter(function(l){return /טלפונ/.test(l.pay||'');}).length;
+ var tot=real.length;
+ var k='';
+ k+=kpi('', 'כל הפניות', tot, 'אמיתיות, בלי ספאם ובדיקות',true);
+ k+=kpi('order','הזמנות באתר',c.order,(sum?nis(sum)+' (בלי מבוטלות)':'')+(canc?' · '+canc+' בוטלו':''));
+ k+=kpi('form','טופס צור קשר',c.form,'');
+ k+=kpi('phone','חיוג',c.phone,'לחיצה על מספר טלפון');
+ k+=kpi('whatsapp','וואטסאפ',c.whatsapp,'כולל "לבירור מחיר" במוצרים');
+ k+=kpi('email','מייל',c.email,'לחיצה על כתובת מייל');
+ k+=kpi('discount','הרשמה להנחה',c.discount,'מייל בלבד');
+ $('kpis').innerHTML=k;
+ [].forEach.call($('kpis').querySelectorAll('.kpi'),function(el){el.onclick=function(){var kk=el.getAttribute('data-k')||null;S.kind=(S.kind===kk?null:kk);S.limit=80;render();};});
+ // matrix
+ var M={},rowsUsed=[];real.forEach(function(l){var ch=CH.hasOwnProperty(l.ch||'')?(l.ch||''):'utm';M[ch]=M[ch]||{};M[ch][l.k]=(M[ch][l.k]||0)+1;});
+ var mh='<tr><th>מקור</th>'+KORDER.map(function(k){return '<th class="n">'+KIND[k].replace('טופס צור קשר','טופס').replace('הרשמה להנחה','הנחה')+'</th>';}).join('')+'<th class="n">סה״כ</th></tr>';
+ var colT={};CHORDER.forEach(function(ch){if(!M[ch])return;var t=0,r='<tr><td>'+esc(CH[ch])+'</td>';KORDER.forEach(function(k){var v=M[ch][k]||0;t+=v;colT[k]=(colT[k]||0)+v;r+='<td class="n'+(v?'':' z')+'">'+(v||'·')+'</td>';});mh+=r+'<td class="n"><b>'+t+'</b></td></tr>';});
+ mh+='<tr class="tot"><td>סה״כ</td>'+KORDER.map(function(k){return '<td class="n">'+(colT[k]||0)+'</td>';}).join('')+'<td class="n">'+tot+'</td></tr>';
+ $('matrix').innerHTML=mh;
+ $('matrixnote').textContent='"לא נמדד" = פניות מלפני שהתחלנו לשמור מקור הגעה (טפסים לפני '+(S.data.track_start?fmt(S.data.track_start).slice(0,8):'היום')+'; בהזמנות WooCommerce המקור נשמר מאז מאי ברוב המקרים).';
+ // devices
+ var D={};real.forEach(function(l){var d=DEV.hasOwnProperty(l.dev||'')?(l.dev||''):'';D[d]=(D[d]||0)+1;});
+ $('devbars').innerHTML=bars(['mobile','desktop','tablet',''].filter(function(d){return D[d];}).map(function(d){return [DEV[d],D[d]];}),tot);
+ var T={};real.filter(function(l){return l.k==='phone';}).forEach(function(l){var t=telFmt(l.tg);T[t]=(T[t]||0)+1;});
+ var tk=Object.keys(T).sort(function(a,b){return T[b]-T[a];});
+ $('telbars').innerHTML=tk.length?bars(tk.map(function(t){return [t,T[t]];}),c.phone):'<div class="muted">עוד אין לחיצות חיוג בטווח הזה.</div>';
+ renderList(inR);}
+function kpi(k,l,v,s,total){return '<div class="kpi'+(total?' total':'')+(S.kind===(k||null)&&k?' on':'')+'" data-k="'+k+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+(s||'&nbsp;')+'</div></div>';}
+function bars(items,tot){var mx=Math.max.apply(null,items.map(function(i){return i[1];}).concat([1]));return items.map(function(i){return '<div class="row"><span class="nm">'+esc(i[0])+'</span><span class="tr"><span class="fl" style="width:'+(i[1]/mx*100)+'%"></span></span><span class="c">'+i[1]+(tot?' <span class="muted">'+Math.round(i[1]/tot*100)+'%</span>':'')+'</span></div>';}).join('');}
+
+function txt(l){return [l.n,l.p,l.e,l.m,l.tg,l.prod,l.pg,l.city,(l.items||[]).join(' '),l.num,note(l.id).note].join(' ').toLowerCase();}
+function renderList(inR){var q=$('q').value.trim().toLowerCase();S.hidden=$('showhidden').checked;
+ var hid={spam:0,test:0},list=inR.filter(function(l){if(S.kind&&l.k!==S.kind)return false;var r=rel(l);if(r!=='real'&&!S.hidden){hid[r]=(hid[r]||0)+1;return false;}return !q||txt(l).indexOf(q)>-1;});
+ list.sort(function(a,b){return pd(b.d)-pd(a.d);});
+ $('hiddeninfo').textContent=(!S.hidden&&(hid.spam||hid.test))?'הוסתרו בטווח הזה: '+hid.spam+' ספאם (בעיקר בוטים בטפסים) ו-'+hid.test+' בדיקות. אפשר לסמן כל שורה ידנית כרלוונטית או כספאם.':'';
+ var h='';list.slice(0,S.limit).forEach(function(l){h+=row(l);});
+ $('rows').innerHTML=h||'<tr><td colspan="6" class="muted" style="padding:20px">אין פניות בטווח הזה.</td></tr>';
+ $('more').classList.toggle('hide',list.length<=S.limit);$('more').textContent='הצג עוד ('+(list.length-S.limit)+')';
+ S.cur=list;
+ [].forEach.call($('rows').querySelectorAll('[data-save]'),function(el){el.addEventListener('change',function(){save(el);});});}
+function row(l){var n=note(l.id),r=rel(l),det='';
+ if(l.k==='order'){det='<div class="who"><b>'+esc(l.n)+'</b> '+(l.p?'<a class="tel" href="tel:'+esc(l.p)+'">'+esc(telFmt(l.p))+'</a>':'')+' <span class="sub">'+esc(l.e||'')+(l.city?' · '+esc(l.city):'')+'</span></div>'+
+  '<div><b>'+nis(l.tot||0)+'</b> · הזמנה #'+esc(l.num)+' · <span class="'+(isCancelled(l)?'st-spam':'')+'">'+esc(l.os)+'</span></div><div class="sub">'+esc((l.items||[]).slice(0,4).join(' · '))+((l.items||[]).length>4?' ועוד '+((l.items||[]).length-4):'')+'</div><div class="sub">'+esc([l.pay,l.ship].filter(Boolean).join(' · '))+'</div>';}
+ else if(l.k==='form'){det='<div class="who"><b>'+esc(l.n||'(בלי שם)')+'</b> <span class="sub">'+esc(l.e)+'</span></div><div class="msg">'+esc(l.m||'')+'</div>';}
+ else if(l.k==='discount'){det='<div class="who"><b>'+esc(l.e)+'</b></div><div class="sub">הרשמה לקבלת הנחה (טופס בעמוד הבית)</div>';}
+ else{det='<div class="who"><b>'+(l.k==='phone'?'לחץ על '+esc(telFmt(l.tg)):l.k==='whatsapp'?'פתח וואטסאפ'+(l.tg?' ל-'+esc(telFmt(l.tg)):''):'לחץ על '+esc(l.tg))+'</b>'+(l.x>1?' <span class="sub">('+l.x+' לחיצות)</span>':'')+'</div>'+(l.prod?'<div>מוצר: '+esc(l.prod)+'</div>':'')+'<div class="sub">אנונימי: האתר לא יודע מי לחץ. הפרטים יגיעו בשיחה או בוואטסאפ עצמו.</div>';}
+ if(l.pg&&l.k!=='discount')det+='<div class="sub">עמוד: '+esc(l.pg)+'</div>';
+ var src=esc(l.chl||CH[l.ch||'']||l.ch)+(l.lp&&l.lp!==l.pg?'<div class="sub">נחת ב-'+esc(l.lp)+'</div>':'')+'<div class="sub">'+esc(DEV[l.dev||'']||l.dev)+'</div>';
+ var sel='<select data-save="s" data-id="'+l.id+'">'+STATUSES.map(function(s){return '<option'+(n.s===s?' selected':'')+' value="'+esc(s)+'">'+(s||'סטטוס...')+'</option>';}).join('')+'</select>'+
+  '<select data-save="r" data-id="'+l.id+'" style="margin-top:4px"><option value=""'+(!n.r?' selected':'')+'>אוטומטי: '+(l.st==='real'?'רלוונטי':l.st==='spam'?'ספאם':'בדיקה')+'</option><option value="real"'+(n.r==='real'?' selected':'')+'>רלוונטי</option><option value="spam"'+(n.r==='spam'?' selected':'')+'>ספאם / לא רלוונטי</option></select>';
+ return '<tr class="lead st-'+r+'"><td>'+fmt(l.d)+'</td><td><span class="tag t-'+l.k+'">'+KIND[l.k]+'</span></td><td>'+det+'</td><td>'+src+'</td><td>'+sel+'</td><td><textarea data-save="note" data-id="'+l.id+'" placeholder="הערה...">'+esc(n.note||'')+'</textarea>'+(n.by?'<div class="meta">'+esc(n.by)+' · '+fmt(n.at)+'</div>':'')+'</td></tr>';}
+function save(el){var id=el.getAttribute('data-id'),f=el.getAttribute('data-save'),p={tok:localStorage.getItem(TK),id:id};p[f]=el.value;
+ post('bzk_yam_note',p).then(function(j){if(j.ok){S.data.notes=S.data.notes||{};S.data.notes[id]=j.n;var m=el.parentNode.querySelector('.meta');if(!m){m=document.createElement('div');m.className='meta';el.parentNode.appendChild(m);}m.innerHTML='<span class="saved">נשמר ✓</span> '+esc(j.n.by);if(f==='r')render();}else if(j._code===401)showLogin('פג תוקף הכניסה');});}
+$('q').addEventListener('input',function(){S.limit=80;render();});
+$('showhidden').addEventListener('change',function(){S.limit=80;render();});
+$('more').onclick=function(){S.limit+=120;render();};
+$('csv').onclick=function(){var rows=[['תאריך','סוג','שם','טלפון','מייל','הודעה / פרטים','סכום','סטטוס הזמנה','מקור','עמוד נחיתה','עמוד','מכשיר','רלוונטיות','טיפול','הערה']];
+ (S.cur||[]).forEach(function(l){var n=note(l.id);rows.push([l.d,KIND[l.k],l.n||'',l.p||(l.k==='phone'?l.tg:''),l.e||'',l.k==='order'?(l.items||[]).join(' | '):(l.m||l.prod||''),l.tot||'',l.os||'',l.chl||CH[l.ch||'']||'',l.lp||'',l.pg||'',DEV[l.dev||'']||l.dev||'',rel(l),n.s||'',n.note||'']);});
+ var csv='﻿'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='yam-group-leads-'+dkey(new Date())+'.csv';a.click();};
+setInterval(function(){var a=document.activeElement;if(a&&/TEXTAREA|SELECT|INPUT/.test(a.tagName))return;if(S.data&&document.visibilityState==='visible')load(false);},120000);
+load(true);
+})();
+</script>
+</body>
+</html>
