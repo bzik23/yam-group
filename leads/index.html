@@ -157,6 +157,7 @@ var KIND={order:'הזמנה',form:'טופס צור קשר',phone:'חיוג',what
 var KORDER=['order','form','phone','whatsapp','email','discount'];
 var CH={google_paid:'גוגל ממומן',meta_paid:'מטא ממומן',other_paid:'ממומן אחר',google_organic:'גוגל אורגני',other_search:'חיפוש אחר (בינג וכו׳)',ai:'צ׳אטים של AI',social:'רשתות חברתיות',referral:'הפניה מאתר אחר',email:'דיוור',utm:'קמפיין (UTM)',direct:'ישיר',admin:'הוזן ידנית',"":'לא נמדד'};
 var CHORDER=['google_paid','meta_paid','other_paid','google_organic','other_search','ai','social','referral','email','utm','direct','admin',''];
+var HANDLERS=['','עמיר','איציק','פנינית'];
 var STATUSES=['','חדש','לא ענה','דיברנו','נשלחה הצעת מחיר','נסגר / רכש','לא רלוונטי'];
 var DEV={mobile:'מובייל',desktop:'מחשב',tablet:'טאבלט','':'לא ידוע'};
 var S={data:null,range:'month',from:null,to:null,kind:null,q:'',hidden:false,limit:80};
@@ -260,15 +261,16 @@ function row(l){var n=note(l.id),r=rel(l),det='';
  if(l.pg&&l.k!=='discount')det+='<div class="sub">עמוד: '+esc(l.pg)+'</div>';
  var src=esc(l.chl||CH[l.ch||'']||l.ch)+(l.lp&&l.lp!==l.pg?'<div class="sub">נחת ב-'+esc(l.lp)+'</div>':'')+'<div class="sub">'+esc(DEV[l.dev||'']||l.dev)+'</div>';
  var sel='<select data-save="s" data-id="'+l.id+'">'+STATUSES.map(function(s){return '<option'+(n.s===s?' selected':'')+' value="'+esc(s)+'">'+(s||'סטטוס...')+'</option>';}).join('')+'</select>'+
-  '<select data-save="r" data-id="'+l.id+'" style="margin-top:4px"><option value=""'+(!n.r?' selected':'')+'>אוטומטי: '+(l.st==='real'?'רלוונטי':l.st==='spam'?'ספאם':'בדיקה')+'</option><option value="real"'+(n.r==='real'?' selected':'')+'>רלוונטי</option><option value="spam"'+(n.r==='spam'?' selected':'')+'>ספאם / לא רלוונטי</option></select>';
+  '<select data-save="r" data-id="'+l.id+'" style="margin-top:4px"><option value=""'+(!n.r?' selected':'')+'>אוטומטי: '+(l.st==='real'?'רלוונטי':l.st==='spam'?'ספאם':'בדיקה')+'</option><option value="real"'+(n.r==='real'?' selected':'')+'>רלוונטי</option><option value="spam"'+(n.r==='spam'?' selected':'')+'>ספאם / לא רלוונטי</option></select>'+
+  '<select data-save="h" data-id="'+l.id+'" style="margin-top:4px">'+HANDLERS.map(function(h){return '<option'+((n.h||'')===h?' selected':'')+' value="'+esc(h)+'">'+(h||'מי טיפל...')+'</option>';}).join('')+'</select>';
  return '<tr class="lead st-'+r+'"><td>'+fmt(l.d)+'</td><td><span class="tag t-'+l.k+'">'+KIND[l.k]+'</span></td><td>'+det+'</td><td>'+src+'</td><td>'+sel+'</td><td><textarea data-save="note" data-id="'+l.id+'" placeholder="הערה...">'+esc(n.note||'')+'</textarea>'+(n.by?'<div class="meta">'+esc(n.by)+' · '+fmt(n.at)+'</div>':'')+'</td></tr>';}
 function save(el){var id=el.getAttribute('data-id'),f=el.getAttribute('data-save'),p={tok:localStorage.getItem(TK),id:id};p[f]=el.value;
  post('bzk_yam_note',p).then(function(j){if(j.ok){S.data.notes=S.data.notes||{};S.data.notes[id]=j.n;var m=el.parentNode.querySelector('.meta');if(!m){m=document.createElement('div');m.className='meta';el.parentNode.appendChild(m);}m.innerHTML='<span class="saved">נשמר ✓</span> '+esc(j.n.by);if(f==='r')render();}else if(j._code===401)showLogin('פג תוקף הכניסה');});}
 $('q').addEventListener('input',function(){S.limit=80;render();});
 $('showhidden').addEventListener('change',function(){S.limit=80;render();});
 $('more').onclick=function(){S.limit+=120;render();};
-$('csv').onclick=function(){var rows=[['תאריך','סוג','שם','טלפון','מייל','הודעה / פרטים','סכום','סטטוס הזמנה','מקור','עמוד נחיתה','עמוד','מכשיר','רלוונטיות','טיפול','הערה']];
- (S.cur||[]).forEach(function(l){var n=note(l.id);rows.push([l.d,KIND[l.k],l.n||'',l.p||(l.k==='phone'?l.tg:''),l.e||'',l.k==='order'?(l.items||[]).join(' | '):(l.m||l.prod||''),l.tot||'',l.os||'',l.chl||CH[l.ch||'']||'',l.lp||'',l.pg||'',DEV[l.dev||'']||l.dev||'',rel(l),n.s||'',n.note||'']);});
+$('csv').onclick=function(){var rows=[['תאריך','סוג','שם','טלפון','מייל','הודעה / פרטים','סכום','סטטוס הזמנה','מקור','עמוד נחיתה','עמוד','מכשיר','רלוונטיות','טיפול','מי טיפל','הערה']];
+ (S.cur||[]).forEach(function(l){var n=note(l.id);rows.push([l.d,KIND[l.k],l.n||'',l.p||(l.k==='phone'?l.tg:''),l.e||'',l.k==='order'?(l.items||[]).join(' | '):(l.m||l.prod||''),l.tot||'',l.os||'',l.chl||CH[l.ch||'']||'',l.lp||'',l.pg||'',DEV[l.dev||'']||l.dev||'',rel(l),n.s||'',n.h||'',n.note||'']);});
  var csv='﻿'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='yam-group-leads-'+dkey(new Date())+'.csv';a.click();};
 setInterval(function(){var a=document.activeElement;if(a&&/TEXTAREA|SELECT|INPUT/.test(a.tagName))return;if(S.data&&document.visibilityState==='visible')load(false);},120000);
