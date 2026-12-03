@@ -79,6 +79,7 @@ th{font-size:12.5px;color:var(--mut);font-weight:700;background:#faf8f4}
 .t-whatsapp{background:#e3f3f1;color:var(--wa)}
 .t-email{background:#f0ecf8;color:#5b3fa0}
 .t-discount{background:#f4f1ea;color:#6b5d45}
+.t-signup{background:#eef3e4;color:#4d6420}
 .st-spam,.st-test{opacity:.55}
 .lead td{font-size:14px}
 .lead .who b{display:block}
@@ -153,8 +154,8 @@ a.tel{color:var(--navy);font-weight:700;text-decoration:none;direction:ltr;unico
 <script>
 (function(){
 var AJAX='https://yam-group.com/wp-admin/admin-ajax.php',TK='yam_leads_tok';
-var KIND={order:'הזמנה',form:'טופס צור קשר',phone:'חיוג',whatsapp:'וואטסאפ',email:'מייל',discount:'הרשמה להנחה'};
-var KORDER=['order','form','phone','whatsapp','email','discount'];
+var KIND={order:'הזמנה',form:'טופס צור קשר',phone:'חיוג',whatsapp:'וואטסאפ',email:'מייל',discount:'הרשמה להנחה',signup:'הרשמה לחשבון'};
+var KORDER=['order','form','phone','whatsapp','email','discount','signup'];
 var CH={google_paid:'גוגל ממומן',meta_paid:'מטא ממומן',other_paid:'ממומן אחר',google_organic:'גוגל אורגני',other_search:'חיפוש אחר (בינג וכו׳)',ai:'צ׳אטים של AI',social:'רשתות חברתיות',referral:'הפניה מאתר אחר',email:'דיוור',utm:'קמפיין (UTM)',direct:'ישיר',admin:'הוזן ידנית',"":'לא נמדד'};
 var CHORDER=['google_paid','meta_paid','other_paid','google_organic','other_search','ai','social','referral','email','utm','direct','admin',''];
 var HANDLERS=['','עמיר','איציק','פנינית'];
@@ -223,11 +224,12 @@ function render(){buildRanges();var bd=bounds(),L=S.data.leads;
  k+=kpi('whatsapp','וואטסאפ',c.whatsapp,'כולל "לבירור מחיר" במוצרים');
  k+=kpi('email','מייל',c.email,'לחיצה על כתובת מייל');
  k+=kpi('discount','הרשמה להנחה',c.discount,'מייל בלבד');
+ k+=kpi('signup','הרשמה לחשבון',c.signup,'פתחו חשבון לקוח בלי להזמין באותו רגע');
  $('kpis').innerHTML=k;
  [].forEach.call($('kpis').querySelectorAll('.kpi'),function(el){el.onclick=function(){var kk=el.getAttribute('data-k')||null;S.kind=(S.kind===kk?null:kk);S.limit=80;render();};});
  // matrix
  var M={},rowsUsed=[];real.forEach(function(l){var ch=CH.hasOwnProperty(l.ch||'')?(l.ch||''):'utm';M[ch]=M[ch]||{};M[ch][l.k]=(M[ch][l.k]||0)+1;});
- var mh='<tr><th>מקור</th>'+KORDER.map(function(k){return '<th class="n">'+KIND[k].replace('טופס צור קשר','טופס').replace('הרשמה להנחה','הנחה')+'</th>';}).join('')+'<th class="n">סה״כ</th></tr>';
+ var mh='<tr><th>מקור</th>'+KORDER.map(function(k){return '<th class="n">'+KIND[k].replace('טופס צור קשר','טופס').replace('הרשמה להנחה','הנחה').replace('הרשמה לחשבון','חשבון')+'</th>';}).join('')+'<th class="n">סה״כ</th></tr>';
  var colT={};CHORDER.forEach(function(ch){if(!M[ch])return;var t=0,r='<tr><td>'+esc(CH[ch])+'</td>';KORDER.forEach(function(k){var v=M[ch][k]||0;t+=v;colT[k]=(colT[k]||0)+v;r+='<td class="n'+(v?'':' z')+'">'+(v||'·')+'</td>';});mh+=r+'<td class="n"><b>'+t+'</b></td></tr>';});
  mh+='<tr class="tot"><td>סה״כ</td>'+KORDER.map(function(k){return '<td class="n">'+(colT[k]||0)+'</td>';}).join('')+'<td class="n">'+tot+'</td></tr>';
  $('matrix').innerHTML=mh;
@@ -256,6 +258,7 @@ function row(l){var n=note(l.id),r=rel(l),det='';
  if(l.k==='order'){det='<div class="who"><b>'+esc(l.n)+'</b> '+(l.p?'<a class="tel" href="tel:'+esc(l.p)+'">'+esc(telFmt(l.p))+'</a>':'')+' <span class="sub">'+esc(l.e||'')+(l.city?' · '+esc(l.city):'')+'</span></div>'+
   '<div><b>'+nis(l.tot||0)+'</b> · הזמנה #'+esc(l.num)+' · <span class="'+(isCancelled(l)?'st-spam':'')+'">'+esc(l.os)+'</span></div><div class="sub">'+esc((l.items||[]).slice(0,4).join(' · '))+((l.items||[]).length>4?' ועוד '+((l.items||[]).length-4):'')+'</div><div class="sub">'+esc([l.pay,l.ship].filter(Boolean).join(' · '))+'</div>';}
  else if(l.k==='form'){det='<div class="who"><b>'+esc(l.n||'(בלי שם)')+'</b> <span class="sub">'+esc(l.e)+'</span></div><div class="msg">'+esc(l.m||'')+'</div>';}
+ else if(l.k==='signup'){det='<div class="who"><b>'+esc(l.n||'(בלי שם)')+'</b> '+(l.p?'<a class="tel" href="tel:'+esc(l.p)+'">'+esc(telFmt(l.p))+'</a>':'')+' <span class="sub">'+esc(l.e||'')+(l.city?' · '+esc(l.city):'')+'</span></div><div class="sub">פתח חשבון לקוח באתר (החשבון שלי)'+(l.ordered?' · הזמין מאוחר יותר':' · עוד לא הזמין')+'</div>';}
  else if(l.k==='discount'){det='<div class="who"><b>'+esc(l.e)+'</b></div><div class="sub">הרשמה לקבלת הנחה (טופס בעמוד הבית)</div>';}
  else{det='<div class="who"><b>'+(l.k==='phone'?'לחץ על '+esc(telFmt(l.tg)):l.k==='whatsapp'?'פתח וואטסאפ'+(l.tg?' ל-'+esc(telFmt(l.tg)):''):'לחץ על '+esc(l.tg))+'</b>'+(l.x>1?' <span class="sub">('+l.x+' לחיצות)</span>':'')+'</div>'+(l.prod?'<div>מוצר: '+esc(l.prod)+'</div>':'')+'<div class="sub">אנונימי: האתר לא יודע מי לחץ. הפרטים יגיעו בשיחה או בוואטסאפ עצמו.</div>';}
  if(l.pg&&l.k!=='discount')det+='<div class="sub">עמוד: '+esc(l.pg)+'</div>';
