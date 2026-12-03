@@ -43,7 +43,7 @@ main{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .bar input[type=date]{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
 .muted{color:var(--mut);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
 .kpi:hover{border-color:var(--navy2)}
 .kpi.on{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
@@ -88,6 +88,16 @@ th{font-size:12.5px;color:var(--mut);font-weight:700;background:#faf8f4}
 .lead select,.lead textarea{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;font-size:13px;width:100%}
 .lead textarea{min-height:34px;resize:vertical}
 .lead .meta{font-size:11.5px;color:var(--mut);margin-top:2px}
+/* follow-up columns: dark-orange dividers, light-orange fill */
+.tblwrap{overflow-x:auto}
+table.leads th.trk-h{background:var(--or);color:#fff;text-align:center;font-size:13.5px;letter-spacing:.2px;border:2px solid var(--or);border-bottom:0}
+table.leads th.trk{background:#fbe0d3;color:#a5401c;border-left:1px solid var(--or);border-right:1px solid var(--or);border-bottom:2px solid var(--or)}
+table.leads td.trk{background:var(--or-soft);border-left:1px solid var(--or);border-right:1px solid var(--or);border-bottom:1px solid #f3cdb9}
+table.leads .trk-s{border-right:2px solid var(--or)!important}
+table.leads .trk-e{border-left:2px solid var(--or)!important}
+table.leads tbody tr:last-child td.trk{border-bottom:2px solid var(--or)}
+table.leads td.trk select,table.leads td.trk textarea{border-color:#f0c4ad}
+table.leads td.trk select:focus,table.leads td.trk textarea:focus{outline:2px solid var(--or);outline-offset:0;border-color:transparent}
 a.tel{color:var(--navy);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:embed}
 .more{margin:14px auto 0;display:block}
 .saved{color:var(--ok);font-size:12px}
@@ -145,7 +155,10 @@ a.tel{color:var(--navy);font-weight:700;text-decoration:none;direction:ltr;unico
    <button class="btn ghost" id="csv">ייצוא CSV</button>
   </div>
   <div class="muted" id="hiddeninfo" style="margin-bottom:8px"></div>
-  <table><thead><tr><th style="width:110px">מתי</th><th style="width:90px">סוג</th><th>פרטים</th><th style="width:150px">מקור הגעה</th><th style="width:130px">טיפול</th><th style="width:220px">הערה</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="tblwrap"><table class="leads"><thead>
+   <tr><th rowspan="2" style="width:96px">מתי</th><th rowspan="2" style="width:84px">סוג</th><th rowspan="2">פרטים</th><th rowspan="2" style="width:130px">מקור הגעה</th><th colspan="4" class="trk-h">מעקב טיפול</th></tr>
+   <tr><th class="trk trk-s" style="width:118px">סטטוס</th><th class="trk" style="width:118px">רלוונטיות</th><th class="trk" style="width:104px">מי טיפל</th><th class="trk trk-e" style="width:190px">הערה</th></tr>
+  </thead><tbody id="rows"></tbody></table></div>
   <button class="btn ghost more hide" id="more">הצג עוד</button>
  </div>
 </main>
@@ -263,10 +276,10 @@ function row(l){var n=note(l.id),r=rel(l),det='';
  else{det='<div class="who"><b>'+(l.k==='phone'?'לחץ על '+esc(telFmt(l.tg)):l.k==='whatsapp'?'פתח וואטסאפ'+(l.tg?' ל-'+esc(telFmt(l.tg)):''):'לחץ על '+esc(l.tg))+'</b>'+(l.x>1?' <span class="sub">('+l.x+' לחיצות)</span>':'')+'</div>'+(l.prod?'<div>מוצר: '+esc(l.prod)+'</div>':'')+'<div class="sub">אנונימי: האתר לא יודע מי לחץ. הפרטים יגיעו בשיחה או בוואטסאפ עצמו.</div>';}
  if(l.pg&&l.k!=='discount')det+='<div class="sub">עמוד: '+esc(l.pg)+'</div>';
  var src=esc(l.chl||CH[l.ch||'']||l.ch)+(l.lp&&l.lp!==l.pg?'<div class="sub">נחת ב-'+esc(l.lp)+'</div>':'')+'<div class="sub">'+esc(DEV[l.dev||'']||l.dev)+'</div>';
- var sel='<select data-save="s" data-id="'+l.id+'">'+STATUSES.map(function(s){return '<option'+(n.s===s?' selected':'')+' value="'+esc(s)+'">'+(s||'סטטוס...')+'</option>';}).join('')+'</select>'+
-  '<select data-save="r" data-id="'+l.id+'" style="margin-top:4px"><option value=""'+(!n.r?' selected':'')+'>אוטומטי: '+(l.st==='real'?'רלוונטי':l.st==='spam'?'ספאם':'בדיקה')+'</option><option value="real"'+(n.r==='real'?' selected':'')+'>רלוונטי</option><option value="spam"'+(n.r==='spam'?' selected':'')+'>ספאם / לא רלוונטי</option></select>'+
-  '<select data-save="h" data-id="'+l.id+'" style="margin-top:4px">'+HANDLERS.map(function(h){return '<option'+((n.h||'')===h?' selected':'')+' value="'+esc(h)+'">'+(h||'מי טיפל...')+'</option>';}).join('')+'</select>';
- return '<tr class="lead st-'+r+'"><td>'+fmt(l.d)+'</td><td><span class="tag t-'+l.k+'">'+KIND[l.k]+'</span></td><td>'+det+'</td><td>'+src+'</td><td>'+sel+'</td><td><textarea data-save="note" data-id="'+l.id+'" placeholder="הערה...">'+esc(n.note||'')+'</textarea>'+(n.by?'<div class="meta">'+esc(n.by)+' · '+fmt(n.at)+'</div>':'')+'</td></tr>';}
+ var selS='<select data-save="s" data-id="'+l.id+'" aria-label="סטטוס">'+STATUSES.map(function(s){return '<option'+(n.s===s?' selected':'')+' value="'+esc(s)+'">'+(s||'סטטוס...')+'</option>';}).join('')+'</select>';
+ var selR='<select data-save="r" data-id="'+l.id+'" aria-label="רלוונטיות"><option value=""'+(!n.r?' selected':'')+'>אוטומטי: '+(l.st==='real'?'רלוונטי':l.st==='spam'?'ספאם':'בדיקה')+'</option><option value="real"'+(n.r==='real'?' selected':'')+'>רלוונטי</option><option value="spam"'+(n.r==='spam'?' selected':'')+'>ספאם / לא רלוונטי</option></select>';
+ var selH='<select data-save="h" data-id="'+l.id+'" aria-label="מי טיפל">'+HANDLERS.map(function(h){return '<option'+((n.h||'')===h?' selected':'')+' value="'+esc(h)+'">'+(h||'מי טיפל...')+'</option>';}).join('')+'</select>';
+ return '<tr class="lead st-'+r+'"><td>'+fmt(l.d)+'</td><td><span class="tag t-'+l.k+'">'+KIND[l.k]+'</span></td><td>'+det+'</td><td>'+src+'</td><td class="trk trk-s">'+selS+'</td><td class="trk">'+selR+'</td><td class="trk">'+selH+'</td><td class="trk trk-e"><textarea data-save="note" data-id="'+l.id+'" placeholder="הערה...">'+esc(n.note||'')+'</textarea>'+(n.by?'<div class="meta">'+esc(n.by)+' · '+fmt(n.at)+'</div>':'')+'</td></tr>';}
 function save(el){var id=el.getAttribute('data-id'),f=el.getAttribute('data-save'),p={tok:localStorage.getItem(TK),id:id};p[f]=el.value;
  post('bzk_yam_note',p).then(function(j){if(j.ok){S.data.notes=S.data.notes||{};S.data.notes[id]=j.n;var m=el.parentNode.querySelector('.meta');if(!m){m=document.createElement('div');m.className='meta';el.parentNode.appendChild(m);}m.innerHTML='<span class="saved">נשמר ✓</span> '+esc(j.n.by);if(f==='r')render();}else if(j._code===401)showLogin('פג תוקף הכניסה');});}
 $('q').addEventListener('input',function(){S.limit=80;render();});
