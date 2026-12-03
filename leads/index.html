@@ -197,7 +197,7 @@ function load(first){var t=localStorage.getItem(TK);if(!t){showLogin();return;}
  }).catch(function(){if(first)showLogin('אין חיבור לשרת');});}
 
 /* ---------- ranges */
-var RANGES=[['month','החודש הנוכחי'],['7','7 ימים'],['30','30 ימים'],['prev','חודש קודם'],['90','90 ימים'],['custom','טווח תאריכים']];
+var RANGES=[['month','החודש הנוכחי'],['7','7 ימים'],['30','30 ימים'],['prev','חודש קודם'],['90','90 ימים'],['all','הכל'],['custom','טווח תאריכים']];
 function buildRanges(){var h='';RANGES.forEach(function(r){h+='<button class="chip'+(S.range===r[0]?' on':'')+'" data-r="'+r[0]+'">'+r[1]+'</button>';});
  h+='<span id="cust" class="'+(S.range==='custom'?'':'hide')+'"><input type="date" id="df"> עד <input type="date" id="dt"></span><span class="muted" id="rlabel"></span>';
  $('ranges').innerHTML=h;
