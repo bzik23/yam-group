@@ -88,6 +88,11 @@ th{font-size:12.5px;color:var(--mut);font-weight:700;background:#faf8f4}
 .lead select,.lead textarea{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;font-size:13px;width:100%}
 .lead textarea{min-height:34px;resize:vertical}
 .lead .meta{font-size:11.5px;color:var(--mut);margin-top:2px}
+.lead .ref{margin-top:2px}.lead .ref b{color:var(--wa);letter-spacing:.5px;font-size:15px}
+.lead .phw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0 3px}
+.lead .phw input{border:1px solid #f0c4ad;border-radius:6px;padding:4px 8px;background:#fff;font-size:13.5px;width:150px;text-align:right}
+.lead .phw input:focus{outline:2px solid var(--or);outline-offset:0;border-color:transparent}
+.lead .phw .meta{margin:0}
 /* follow-up columns: dark-orange dividers, light-orange fill */
 .tblwrap{overflow-x:auto;border:2px solid var(--or);border-radius:12px}
 table.leads th,table.leads td{border:1px solid #f0c4ad;border-top:0}
@@ -225,7 +230,8 @@ function render(){buildRanges();var bd=bounds(),L=S.data.leads;
  // tracking note
  var ts=S.data.track_since||S.data.track_start;
  $('tracknote').innerHTML='📞 <b>חיוג, וואטסאפ ומייל</b> = לחיצה על המספר או הכפתור באתר. הספירה התחילה '+(ts?'ב-'+fmt(ts).slice(0,8):'היום')+', ולפני כן אין נתונים. שיחות שמגיעות בלי לחיצה באתר (כרטיס בגוגל, מספר שמור, המלצה) לא נספרות כאן. '+
-  'לחיצות חוזרות של אותו מבקר על אותו כפתור תוך 15 דקות = פנייה אחת.';
+  'לחיצות חוזרות של אותו מבקר על אותו כפתור תוך 15 דקות = פנייה אחת. '+
+  '💬 בוואטסאפ ההודעה כוללת <b>מס\' פנייה</b> (למשל K7M2) שמופיע גם כאן בשורה. מעתיקים את הנייד מהצ\'אט לשדה "נייד הפונה".';
  // KPIs
  var c={};KORDER.forEach(function(k){c[k]=0;});real.forEach(function(l){c[l.k]++;});
  var ordReal=real.filter(function(l){return l.k==='order'&&!isCancelled(l);}),sum=ordReal.reduce(function(a,l){return a+(l.tot||0);},0);
@@ -260,7 +266,7 @@ function render(){buildRanges();var bd=bounds(),L=S.data.leads;
 function kpi(k,l,v,s,total){return '<div class="kpi'+(total?' total':'')+(S.kind===(k||null)&&k?' on':'')+'" data-k="'+k+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+(s||'&nbsp;')+'</div></div>';}
 function bars(items,tot){var mx=Math.max.apply(null,items.map(function(i){return i[1];}).concat([1]));return items.map(function(i){return '<div class="row"><span class="nm">'+esc(i[0])+'</span><span class="tr"><span class="fl" style="width:'+(i[1]/mx*100)+'%"></span></span><span class="c">'+i[1]+(tot?' <span class="muted">'+Math.round(i[1]/tot*100)+'%</span>':'')+'</span></div>';}).join('');}
 
-function txt(l){return [l.n,l.p,l.e,l.m,l.tg,l.prod,l.pg,l.city,(l.items||[]).join(' '),l.num,note(l.id).note].join(' ').toLowerCase();}
+function txt(l){return [l.n,l.p,l.e,l.m,l.tg,l.prod,l.pg,l.city,(l.items||[]).join(' '),l.num,(l.refs||[]).join(' '),note(l.id).ph,note(l.id).note].join(' ').toLowerCase();}
 function renderList(inR){var q=$('q').value.trim().toLowerCase();S.hidden=$('showhidden').checked;
  var hid={spam:0,test:0},list=inR.filter(function(l){if(S.kind&&l.k!==S.kind)return false;var r=rel(l);if(r!=='real'&&!S.hidden){hid[r]=(hid[r]||0)+1;return false;}return !q||txt(l).indexOf(q)>-1;});
  list.sort(function(a,b){return pd(b.d)-pd(a.d);});
@@ -276,7 +282,11 @@ function row(l){var n=note(l.id),r=rel(l),det='';
  else if(l.k==='form'){det='<div class="who"><b>'+esc(l.n||'(בלי שם)')+'</b> <span class="sub">'+esc(l.e)+'</span></div><div class="msg">'+esc(l.m||'')+'</div>';}
  else if(l.k==='signup'){det='<div class="who"><b>'+esc(l.n||'(בלי שם)')+'</b> '+(l.p?'<a class="tel" href="tel:'+esc(l.p)+'">'+esc(telFmt(l.p))+'</a>':'')+' <span class="sub">'+esc(l.e||'')+(l.city?' · '+esc(l.city):'')+'</span></div><div class="sub">פתח חשבון לקוח באתר (החשבון שלי)'+(l.ordered?' · הזמין מאוחר יותר':' · עוד לא הזמין')+'</div>';}
  else if(l.k==='discount'){det='<div class="who"><b>'+esc(l.e)+'</b></div><div class="sub">הרשמה לקבלת הנחה (טופס בעמוד הבית)</div>';}
- else{det='<div class="who"><b>'+(l.k==='phone'?'לחץ על '+esc(telFmt(l.tg)):l.k==='whatsapp'?'פתח וואטסאפ'+(l.tg?' ל-'+esc(telFmt(l.tg)):''):'לחץ על '+esc(l.tg))+'</b>'+(l.x>1?' <span class="sub">('+l.x+' לחיצות)</span>':'')+'</div>'+(l.prod?'<div>מוצר: '+esc(l.prod)+'</div>':'')+'<div class="sub">אנונימי: האתר לא יודע מי לחץ. הפרטים יגיעו בשיחה או בוואטסאפ עצמו.</div>';}
+ else{det='<div class="who"><b>'+(l.k==='phone'?'לחץ על '+esc(telFmt(l.tg)):l.k==='whatsapp'?'פתח וואטסאפ'+(l.tg?' ל-'+esc(telFmt(l.tg)):''):'לחץ על '+esc(l.tg))+'</b>'+(l.x>1?' <span class="sub">('+l.x+' לחיצות)</span>':'')+'</div>'+(l.prod?'<div>מוצר: '+esc(l.prod)+'</div>':'');
+  var refs=l.refs||[];
+  if(l.k==='whatsapp'&&refs.length)det+='<div class="ref">מס\' פנייה: <b>'+refs.map(esc).join(', ')+'</b></div>';
+  if(l.k==='whatsapp'||l.k==='phone')det+='<div class="phw"><input type="tel" dir="ltr" data-save="ph" data-id="'+l.id+'" value="'+esc(n.ph||'')+'" placeholder="נייד הפונה..." aria-label="נייד הפונה">'+(n.ph?'<a class="tel" href="tel:'+esc(n.ph)+'">חייג</a>':'')+'</div>';
+  det+='<div class="sub">'+(l.k==='whatsapp'&&refs.length?'את הנייד מעתיקים מהצ\'אט בוואטסאפ שבו מופיע מס\' הפנייה הזה.':l.k==='phone'?'את הנייד מעתיקים מרשימת השיחות בטלפון לפי השעה.':'אנונימי: האתר לא יודע מי לחץ. הפרטים יגיעו בשיחה או בוואטסאפ עצמו.')+'</div>';}
  if(l.pg&&l.k!=='discount')det+='<div class="sub">עמוד: '+esc(l.pg)+'</div>';
  var src=esc(l.chl||CH[l.ch||'']||l.ch)+(l.lp&&l.lp!==l.pg?'<div class="sub">נחת ב-'+esc(l.lp)+'</div>':'')+'<div class="sub">'+esc(DEV[l.dev||'']||l.dev)+'</div>';
  var selS='<select data-save="s" data-id="'+l.id+'" aria-label="סטטוס">'+STATUSES.map(function(s){return '<option'+(n.s===s?' selected':'')+' value="'+esc(s)+'">'+(s||'סטטוס...')+'</option>';}).join('')+'</select>';
@@ -289,7 +299,7 @@ $('q').addEventListener('input',function(){S.limit=80;render();});
 $('showhidden').addEventListener('change',function(){S.limit=80;render();});
 $('more').onclick=function(){S.limit+=120;render();};
 $('csv').onclick=function(){var rows=[['תאריך','סוג','שם','טלפון','מייל','הודעה / פרטים','סכום','סטטוס הזמנה','מקור','עמוד נחיתה','עמוד','מכשיר','רלוונטיות','טיפול','מי טיפל','הערה']];
- (S.cur||[]).forEach(function(l){var n=note(l.id);rows.push([l.d,KIND[l.k],l.n||'',l.p||(l.k==='phone'?l.tg:''),l.e||'',l.k==='order'?(l.items||[]).join(' | '):(l.m||l.prod||''),l.tot||'',l.os||'',l.chl||CH[l.ch||'']||'',l.lp||'',l.pg||'',DEV[l.dev||'']||l.dev||'',rel(l),n.s||'',n.h||'',n.note||'']);});
+ (S.cur||[]).forEach(function(l){var n=note(l.id);rows.push([l.d,KIND[l.k],l.n||'',l.p||n.ph||'',l.e||'',l.k==='order'?(l.items||[]).join(' | '):[l.m||l.prod||'',(l.refs||[]).length?"מס' פנייה: "+l.refs.join(', '):''].filter(Boolean).join(' · '),l.tot||'',l.os||'',l.chl||CH[l.ch||'']||'',l.lp||'',l.pg||'',DEV[l.dev||'']||l.dev||'',rel(l),n.s||'',n.h||'',n.note||'']);});
  var csv='﻿'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='yam-group-leads-'+dkey(new Date())+'.csv';a.click();};
 setInterval(function(){var a=document.activeElement;if(a&&/TEXTAREA|SELECT|INPUT/.test(a.tagName))return;if(S.data&&document.visibilityState==='visible')load(false);},120000);
